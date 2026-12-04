@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Driftward: The Long Survey</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Driftward space exploration game canvas"></canvas>
+
+<section id="hud-resources" class="panel" aria-label="Ship resources">
+  <h1 id="hud-title">DRIFTWARD</h1>
+  <div class="res-row">
+    <span class="res-name">FUEL</span>
+    <div class="bar"><div id="bar-fuel" class="bar-fill fuel"></div></div>
+    <span id="num-fuel" class="res-num">100</span>
+  </div>
+  <div class="res-row">
+    <span class="res-name">HULL</span>
+    <div class="bar"><div id="bar-hull" class="bar-fill hull"></div></div>
+    <span id="num-hull" class="res-num">100</span>
+  </div>
+  <div class="res-grid">
+    <div><span class="res-name">DATA</span><span id="num-data" class="res-big">0</span></div>
+    <div><span class="res-name">ALLOY</span><span id="num-alloy" class="res-big">12</span></div>
+    <div><span class="res-name">SOL LEFT</span><span id="num-sol" class="res-big">300</span></div>
+    <div><span class="res-name">SCORE</span><span id="num-score" class="res-big">0</span></div>
+  </div>
+  <p id="hud-goal">Survey goal: <strong id="num-surveyed">0 / 14</strong> sites &middot; <strong>120 DATA</strong> to complete the Long Survey</p>
+</section>
+
+<section id="hud-log" class="panel" aria-label="Discovery log">
+  <h2>DISCOVERY LOG</h2>
+  <ul id="log-list"></ul>
+</section>
+
+<section id="hud-target" class="panel" aria-label="Nearest site">
+  <h2>NEAREST SITE</h2>
+  <p id="target-name">No signal yet — press SPACE to scan</p>
+  <p id="target-detail"></p>
+</section>
+
+<canvas id="minimap" width="220" height="148" aria-label="Sector minimap"></canvas>
+
+<p id="hud-prompt" class="panel"></p>
+
+<section id="hud-help" class="panel" aria-label="Controls">
+  <p><strong>WASD / Arrows</strong> thrust &middot; <strong>Shift</strong> boost &middot; <strong>SPACE</strong> scan pulse</p>
+  <p><strong>E</strong> survey / mine / refuel &middot; <strong>Mouse click</strong> set waypoint &middot; <strong>Hold mouse</strong> thrust to pointer</p>
+</section>
+
+<div id="overlay">
+  <div id="overlay-card">
+    <h1 id="overlay-title">DRIFTWARD</h1>
+    <p id="overlay-sub">The Long Survey</p>
+    <p id="overlay-text">You are the last survey ship of the Driftward Reach. Thrust between planets, derelicts and anomalies. Scan to reveal what hides in the dark, survey sites for DATA, mine alloy to buy fuel at depots, and bring home 120 DATA before the sol runs out. Fuel is a route, not a refill: plan every burn.</p>
+    <button id="overlay-button" type="button">Begin the Survey</button>
+    <p id="overlay-stats"></p>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
